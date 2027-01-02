@@ -32,21 +32,17 @@ nav{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 a{display:flex;align-items:center;justify-content:center;min-height:56px;padding:7px 3px;text-align:center;line-height:1.22;color:inherit;text-decoration:none;font-size:clamp(14px,1.1vw,16px);font-weight:550;border-radius:12px;background:#ffffff0b;border:1px solid #ffffff24;transition:.18s}
 a.suggest{border-color:#ff90ad;color:#ffc1d2;background:#fa7c9c1c}
 a:hover,a:focus-visible{background:#ff99b4;color:#21121e;transform:translateY(-2px);outline-offset:3px}
-footer{display:flex;gap:13px;border-top:1px solid #fff2;margin-top:27px;padding-top:22px;align-items:flex-start}
-svg{width:21px;flex-shrink:0;margin-top:3px;color:#ff93ad}
-p{margin:0;font:italic 18px/1.48 Georgia,serif;color:#f2dedc;text-wrap:pretty}
-html:is(:lang(ja),:lang(ko)) p{font:15px/1.65 system-ui}
 @media(max-width:800px),(max-aspect-ratio:1/1){
 body:before{height:56vh;height:56svh;background:linear-gradient(0deg,#100f18,transparent 43%),url(art/88a9fc769ae3ab7aa907.webp) left top/cover no-repeat}
 main{padding:clamp(165px,35svh,460px) 12px 22px;align-items:flex-start;justify-content:center}
 section{padding:22px;width:min(540px,100%);border-radius:20px}
 b{font-size:52px}header{gap:10px}small{font-size:10px}h1{margin:20px 0 14px}
-nav{gap:7px}a{min-height:51px;font-size:14px}footer{margin-top:20px;padding-top:17px;gap:10px}p{font-size:16px}
+nav{gap:7px}a{min-height:51px;font-size:14px}
 }
 @media(max-width:370px){section{padding:14px}a{font-size:12px}b{font-size:44px}}
 @media(max-height:700px) and (max-width:800px){main{padding-top:29svh}body:before{height:46svh}}
 @media(prefers-reduced-motion:no-preference){main{transition:opacity .16s}main.leave{opacity:0}}
-@media(max-height:630px) and (max-width:800px){main{padding-top:27svh;padding-bottom:8px}section{padding:12px 14px}h1{font-size:18px;margin:12px 0}a{min-height:44px}footer{margin-top:12px;padding-top:12px}p,html:is(:lang(ja),:lang(ko)) p{font-size:14px;line-height:1.42}}
+@media(max-height:630px) and (max-width:800px){main{padding-top:27svh;padding-bottom:8px}section{padding:12px 14px}h1{font-size:18px;margin:12px 0}a{min-height:44px}}
 </style></head>
 <body><main><section><header><b>SHINE</b><small>Chapter 01</small><aside>18+</aside></header>
 <h1 id="heading">Choose your language</h1>
@@ -55,22 +51,21 @@ nav{gap:7px}a{min-height:51px;font-size:14px}footer{margin-top:20px;padding-top:
 <a lang="fr" href="fr.html">Français</a><a lang="de" href="de.html">Deutsch</a><a lang="ru" href="ru.html">Русский</a>
 <a lang="id" href="id.html">Bahasa Indonesia</a><a lang="ja" href="ja.html">日本語</a><a lang="ko" href="ko.html">한국어</a>
 </nav>
-<footer><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21S2 14.5 2 8.5C2 2.8 9 1.5 12 6.5 15 1.5 22 2.8 22 8.5 22 14.5 12 21 12 21Z"/></svg><p>Thank you for giving this first chapter a chance. By the last panel, I hope you’ll be rooting for Rin as much as I am.</p></footer>
 </section></main>
 <script>
 const copy={
-ru:['Глава 01','Выберите язык','Спасибо, что открыли первую главу. Надеюсь, к последнему кадру вы будете переживать за Рина так же, как я.'],
-es:['Capítulo 01','Elige tu idioma','Gracias por darle una oportunidad a este primer capítulo. Ojalá, al llegar a la última viñeta, Rin te importe tanto como a mí.'],
-pt:['Capítulo 01','Escolha seu idioma','Obrigado por dar uma chance ao primeiro capítulo. Espero que, no último quadrinho, você esteja torcendo pelo Rin tanto quanto eu.'],
-fr:['Chapitre 01','Choisissez votre langue','Merci d’avoir ouvert ce premier chapitre. J’espère qu’à la dernière case, vous tiendrez autant à Rin que moi.'],
-de:['Kapitel 01','Wähle deine Sprache','Danke, dass du ins erste Kapitel reinschaust. Ich hoffe, beim letzten Bild fieberst du genauso mit Rin mit wie ich.'],
-id:['Bab 01','Pilih bahasa','Makasih sudah mau baca bab pertama ini. Semoga saat sampai di panel terakhir, kamu ikut deg-degan memikirkan nasib Rin, sama seperti aku.'],
-ja:['第１話','言語を選んでください','第１話を開いてくれてありがとう。最後のコマにたどり着く頃には、私と同じくらいリンのことが気になっていたらうれしいです。'],
-ko:['제1화','언어를 선택하세요','첫 화를 펼쳐 주셔서 고맙습니다. 마지막 컷에 이르면 여러분도 저만큼 린을 응원하게 되면 좋겠어요.']
+ru:['Глава 01','Выберите язык'],
+es:['Capítulo 01','Elige tu idioma'],
+pt:['Capítulo 01','Escolha seu idioma'],
+fr:['Chapitre 01','Choisissez votre langue'],
+de:['Kapitel 01','Wähle deine Sprache'],
+id:['Bab 01','Pilih bahasa'],
+ja:['第１話','言語を選んでください'],
+ko:['제1화','언어를 선택하세요']
 };
 const preferred=(navigator.languages||[navigator.language]).map(s=>s.split('-')[0]).find(s=>languages.includes(s))||'en';
 document.documentElement.lang=preferred;
-if(copy[preferred])['small','h1','p'].forEach((tag,i)=>document.querySelector(tag).textContent=copy[preferred][i]);
+if(copy[preferred])['small','h1'].forEach((tag,i)=>document.querySelector(tag).textContent=copy[preferred][i]);
 document.title='SHINE · '+document.querySelector('small').textContent;
 for(const a of document.links){
  if(a.lang===preferred)a.classList.add('suggest');
