@@ -23,7 +23,7 @@
     if(document.visibilityState!=='visible')return;
     count('open');
     let fraction=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
-    if(fraction>=.1)count('read');
+    if(fraction>=.1){count('read');count('lang-'+document.documentElement.lang.slice(0,2))}
     if(fraction>=.95)count('finish')
   }
   addEventListener('scroll',check,{passive:true});addEventListener('pageshow',check);

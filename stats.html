@@ -4,12 +4,12 @@
 <article>Открыли главу<strong id="open">…</strong></article>
 <article>Дошли до 10%<strong id="read">…</strong></article>
 <article>Дошли до 95%<strong id="finish">…</strong></article>
-<p id="time" aria-live="polite"></p><button onclick="update()">Обновить</button>
-<p>Все языки вместе. Каждый этап учитывается один раз за сеанс вкладки. Это прокрутка, а не число уникальных людей. Переход сразу в конец тоже учитывается. При блокировке счётчика визит может не попасть в статистику.</p><p><a href="index.html?preview">Открыть главу без учёта просмотра</a></p>
+<h2>До 10% по языкам</h2><p>Если в одной вкладке читали на нескольких языках, каждый язык учитывается отдельно. Разбивка ведётся с запуска экрана выбора.</p><article>Русский<strong id="lang-ru">…</strong></article><article>English<strong id="lang-en">…</strong></article><article>Español<strong id="lang-es">…</strong></article><article>Português<strong id="lang-pt">…</strong></article><article>Français<strong id="lang-fr">…</strong></article><article>Deutsch<strong id="lang-de">…</strong></article><article>Bahasa Indonesia<strong id="lang-id">…</strong></article><article>日本語<strong id="lang-ja">…</strong></article><article>한국어<strong id="lang-ko">…</strong></article><p id="time" aria-live="polite"></p><button onclick="update()">Обновить</button>
+<p>Все языки вместе. Каждый этап учитывается один раз за сеанс вкладки. Это прокрутка, а не число уникальных людей. Переход сразу в конец тоже учитывается. При блокировке счётчика визит может не попасть в статистику.</p><p><a href="index.html?preview">Выбрать язык без учёта просмотра</a></p>
 <script>
 async function update(){
 const button=document.querySelector('button');button.disabled=true;
-await Promise.all(['open','read','finish'].map(async key=>{
+await Promise.all(Array.from(document.querySelectorAll('strong'),el=>el.id).map(async key=>{
 const el=document.getElementById(key);
 try{const r=await fetch('https://countapi.mileshilliard.com/api/v1/get/shine01-6ca739ad-'+key,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
 const data=await r.json();if(r.status===404&&data.error==='Key not found')el.textContent='0';else if(r.ok&&Number.isFinite(data.value))el.textContent=data.value.toLocaleString('ru');else throw Error()
